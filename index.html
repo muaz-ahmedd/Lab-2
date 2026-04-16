@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Kanban Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <h1>Kanban Flow</h1>
+            <span id="task-badge">0 Tasks</span>
+        </div>
+        <div class="filter-group">
+            <label>Priority Filter:</label>
+            <select id="filter-select">
+                <option value="all">Show All</option>
+                <option value="high">High Only</option>
+                <option value="medium">Medium Only</option>
+                <option value="low">Low Only</option>
+            </select>
+        </div>
+    </header>
+
+    <main class="kanban-grid">
+        <section class="kanban-col" id="todo">
+            <h2>To Do</h2>
+            <ul class="list-container" id="list-todo"></ul>
+            <button class="open-modal-btn" data-col="todo">+ New Task</button>
+        </section>
+
+        <section class="kanban-col" id="inprogress">
+            <h2>In Progress</h2>
+            <ul class="list-container" id="list-inprogress"></ul>
+            <button class="open-modal-btn" data-col="inprogress">+ New Task</button>
+        </section>
+
+        <section class="kanban-col" id="done">
+            <div class="col-header">
+                <h2>Done</h2>
+                <button id="clear-all-done">Clear All</button>
+            </div>
+            <ul class="list-container" id="list-done"></ul>
+            <button class="open-modal-btn" data-col="done">+ New Task</button>
+        </section>
+    </main>
+
+    <div id="editor-modal" class="modal is-hidden">
+        <div class="modal-box">
+            <h3 id="form-heading">Create Task</h3>
+            <input type="text" id="field-title" placeholder="What needs to be done?">
+            <textarea id="field-desc" placeholder="Add some details..."></textarea>
+            
+            <div class="form-row">
+                <select id="field-priority">
+                    <option value="low">Low Priority</option>
+                    <option value="medium" selected>Medium Priority</option>
+                    <option value="high">High Priority</option>
+                </select>
+                <input type="date" id="field-date">
+            </div>
+
+            <div class="form-footer">
+                <button id="btn-save">Save changes</button>
+                <button id="btn-close">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="taskmanager.js"></script>
+</body>
+</html>
